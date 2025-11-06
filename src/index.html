@@ -1,35 +1,918 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="./assets/img/4geeks.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello Rigo with Vanilla.js</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    <!-- Fontawesome is our recomended library for icons -->
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
-      integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ"
-      crossorigin="anonymous"
-    />
-  </head>
-  <body>
-    <!-- Write your HTML code here, you can delete everything withing the body tags -->
-    <div class="container-fluid text-center">
-      <h1 class="mt-5">Hello Rigo!</h1>
-      <img src="./assets/img/rigo-baby.jpg" />
-      <p class="alert alert-warning mt-4">
-        If this text is <b>not</b> centered and <b>yellow</b>, you probably have
-        an error
-      </p>
-      <div class="fixed-bottom p-4">
-        Made with ❤️ by
-        <a href="https://www.4geeksacademy.com">4Geeks Academy</a>
-      </div>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #34495e;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 1rem 2rem;
+            color: white;
+            text-decoration: none;
+            border: none;
+            background: none;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+
+        .nav-tab:hover {
+            background: #3498db;
+        }
+
+        .nav-tab.active {
+            background: #3498db;
+            border-bottom: 3px solid #e74c3c;
+        }
+
+        .content-section {
+            display: none;
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .code-editor {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .code-line {
+            margin: 0.5rem 0;
+            padding-left: 1rem;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .code-line:hover {
+            background: #3d3d3d;
+            border-left: 3px solid #3498db;
+        }
+
+        .comment {
+            color: #6a9955;
+        }
+
+        .keyword {
+            color: #569cd6;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .interactive-area {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .demo-box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border: 2px solid #3498db;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .run-button {
+            background: #27ae60;
+        }
+
+        .run-button:hover {
+            background: #219653;
+        }
+
+        .result {
+            background: #d5edda;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #27ae60;
+            min-height: 60px;
+        }
+
+        .error {
+            background: #f8d7da;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #dc3545;
+        }
+
+        input, select {
+            padding: 0.75rem;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin: 0.5rem;
+            font-size: 1rem;
+            width: 200px;
+        }
+
+        .variable-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .variable-card {
+            background: #e8f4f8;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            min-width: 150px;
+        }
+
+        .variable-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .variable-value {
+            color: #e74c3c;
+            font-family: 'Courier New', monospace;
+        }
+
+        .variable-type {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .animation-box {
+            width: 100px;
+            height: 100px;
+            background: #3498db;
+            margin: 1rem;
+            border-radius: 10px;
+            transition: all 0.5s;
+        }
+
+        .array-visualizer {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .array-item {
+            background: #3498db;
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            min-width: 60px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .object-display {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            font-family: 'Courier New', monospace;
+        }
+
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .console-output {
+            background: #2d2d2d;
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            height: 200px;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+
+        .explanation {
+            background: #e7f3ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interactive JavaScript Learning</h1>
+            <p class="subtitle">Learn JavaScript by seeing and interacting with code in real-time!</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('variables')">Variables</button>
+            <button class="nav-tab" onclick="showSection('functions')">Functions</button>
+            <button class="nav-tab" onclick="showSection('arrays')">Arrays</button>
+            <button class="nav-tab" onclick="showSection('objects')">Objects</button>
+            <button class="nav-tab" onclick="showSection('dom')">DOM</button>
+            <button class="nav-tab" onclick="showSection('events')">Events</button>
+            <button class="nav-tab" onclick="showSection('loops')">Loops</button>
+        </nav>
+
+        <main>
+            <!-- Variables Section -->
+            <section id="variables" class="content-section active">
+                <h2>Variables & Data Types</h2>
+                
+                <div class="explanation">
+                    <p>Variables are containers for storing data values. JavaScript has different data types: String, Number, Boolean, Array, Object, etc.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">name</span> = <span class="string">"John"</span>; <span class="comment">// String</span></div>
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">age</span> = <span class="number">25</span>; <span class="comment">// Number (constant)</span></div>
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">isStudent</span> = <span class="keyword">true</span>; <span class="comment">// Boolean</span></div>
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">fruits</span> = [<span class="string">"apple"</span>, <span class="string">"banana"</span>]; <span class="comment">// Array</span></div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Try It Yourself:</h3>
+                    <div class="demo-box">
+                        <input type="text" id="varName" placeholder="Enter a name" value="Alice">
+                        <input type="number" id="varAge" placeholder="Enter age" value="20">
+                        <button onclick="createVariables()">Create Variables</button>
+                        <button onclick="updateVariables()">Update Variables</button>
+                    </div>
+
+                    <div class="variable-display" id="variableDisplay">
+                        <div class="variable-card">
+                            <div class="variable-name">name</div>
+                            <div class="variable-value" id="displayName">"John"</div>
+                            <div class="variable-type">string</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-name">age</div>
+                            <div class="variable-value" id="displayAge">25</div>
+                            <div class="variable-type">number</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-name">isStudent</div>
+                            <div class="variable-value" id="displayStudent">true</div>
+                            <div class="variable-type">boolean</div>
+                        </div>
+                    </div>
+
+                    <div class="result" id="variableResult">
+                        Variables will appear here...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Functions Section -->
+            <section id="functions" class="content-section">
+                <h2>Functions</h2>
+                
+                <div class="explanation">
+                    <p>Functions are reusable blocks of code that perform specific tasks. They can take parameters and return values.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="comment">// Function declaration</span></div>
+                    <div class="code-line"><span class="keyword">function</span> <span class="function">greet</span>(name) {</div>
+                    <div class="code-line">    <span class="keyword">return</span> <span class="string">"Hello, "</span> + name + <span class="string">"!"</span>;</div>
+                    <div class="code-line">}</div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="comment">// Arrow function (modern)</span></div>
+                    <div class="code-line"><span class="keyword">const</span> <span class="variable">multiply</span> = (a, b) => a * b;</div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Function Playground:</h3>
+                    <div class="demo-box">
+                        <input type="text" id="funcName" placeholder="Enter name" value="Sarah">
+                        <input type="number" id="funcNum1" placeholder="Number 1" value="6">
+                        <input type="number" id="funcNum2" placeholder="Number 2" value="7">
+                        <button onclick="runFunctions()">Run Functions</button>
+                    </div>
+
+                    <div class="result" id="functionResult">
+                        Function results will appear here...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Arrays Section -->
+            <section id="arrays" class="content-section">
+                <h2>Arrays</h2>
+                
+                <div class="explanation">
+                    <p>Arrays are used to store multiple values in a single variable. They have many useful methods for manipulation.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">fruits</span> = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"orange"</span>];</div>
+                    <div class="code-line"><span class="variable">fruits</span>.<span class="function">push</span>(<span class="string">"grape"</span>); <span class="comment">// Add to end</span></div>
+                    <div class="code-line"><span class="variable">fruits</span>.<span class="function">pop</span>(); <span class="comment">// Remove from end</span></div>
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">firstFruit</span> = <span class="variable">fruits</span>[<span class="number">0</span>]; <span class="comment">// Access first element</span></div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Array Manipulation:</h3>
+                    <div class="demo-box">
+                        <input type="text" id="newFruit" placeholder="Enter a fruit" value="mango">
+                        <button onclick="addFruit()">Add Fruit</button>
+                        <button onclick="removeFruit()">Remove Last</button>
+                        <button onclick="clearFruits()">Clear All</button>
+                    </div>
+
+                    <div class="array-visualizer" id="arrayVisualizer">
+                        <div class="array-item">apple</div>
+                        <div class="array-item">banana</div>
+                        <div class="array-item">orange</div>
+                    </div>
+
+                    <div class="result" id="arrayResult">
+                        Array operations: fruits = ["apple", "banana", "orange"]
+                    </div>
+                </div>
+            </section>
+
+            <!-- Objects Section -->
+            <section id="objects" class="content-section">
+                <h2>Objects</h2>
+                
+                <div class="explanation">
+                    <p>Objects store data in key-value pairs. They can also contain functions (methods).</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">student</span> = {</div>
+                    <div class="code-line">    <span class="property">name</span>: <span class="string">"John"</span>,</div>
+                    <div class="code-line">    <span class="property">age</span>: <span class="number">20</span>,</div>
+                    <div class="code-line">    <span class="property">grade</span>: <span class="string">"A"</span>,</div>
+                    <div class="code-line">    <span class="property">introduce</span>: <span class="keyword">function</span>() {</div>
+                    <div class="code-line">        <span class="keyword">return</span> <span class="string">"Hi, I'm "</span> + <span class="keyword">this</span>.<span class="property">name</span>;</div>
+                    <div class="code-line">    }</div>
+                    <div class="code-line">};</div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Object Playground:</h3>
+                    <div class="demo-box">
+                        <input type="text" id="objName" placeholder="Student name" value="Maria">
+                        <input type="number" id="objAge" placeholder="Age" value="22">
+                        <select id="objGrade">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                        </select>
+                        <button onclick="createStudent()">Create Student</button>
+                        <button onclick="callMethod()">Call introduce()</button>
+                    </div>
+
+                    <div class="object-display" id="objectDisplay">
+                        student = { name: "John", age: 20, grade: "A" }
+                    </div>
+
+                    <div class="result" id="objectResult">
+                        Object methods and properties will appear here...
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOM Section -->
+            <section id="dom" class="content-section">
+                <h2>DOM Manipulation</h2>
+                
+                <div class="explanation">
+                    <p>The Document Object Model (DOM) represents the page structure. JavaScript can manipulate it dynamically.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="comment">// Change text content</span></div>
+                    <div class="code-line">document.<span class="function">getElementById</span>(<span class="string">'demo'</span>).textContent = <span class="string">'New text!'</span>;</div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="comment">// Change styles</span></div>
+                    <div class="code-line">element.style.backgroundColor = <span class="string">'blue'</span>;</div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="comment">// Create new element</span></div>
+                    <div class="code-line"><span class="keyword">let</span> <span class="variable">newElement</span> = document.<span class="function">createElement</span>(<span class="string">'div'</span>);</div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>DOM Playground:</h3>
+                    <div class="demo-box">
+                        <div id="domDemo" style="padding: 1rem; background: #e9ecef; border-radius: 5px; margin: 1rem 0;">
+                            <p id="demoText">This text will change!</p>
+                            <div id="demoBox" class="animation-box"></div>
+                        </div>
+                        <button onclick="changeText()">Change Text</button>
+                        <button onclick="changeColor()">Change Color</button>
+                        <button onclick="addElement()">Add Element</button>
+                        <button onclick="animateBox()">Animate Box</button>
+                        <button onclick="resetDOM()">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Events Section -->
+            <section id="events" class="content-section">
+                <h2>Events</h2>
+                
+                <div class="explanation">
+                    <p>Events are actions that happen in the browser. JavaScript can respond to these events.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="comment">// Click event</span></div>
+                    <div class="code-line">button.<span class="function">addEventListener</span>(<span class="string">'click'</span>, <span class="keyword">function</span>() {</div>
+                    <div class="code-line">    console.<span class="function">log</span>(<span class="string">'Button clicked!'</span>);</div>
+                    <div class="code-line">});</div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="comment">// Keyboard events</span></div>
+                    <div class="code-line">input.<span class="function">addEventListener</span>(<span class="string">'keyup'</span>, <span class="keyword">function</span>(event) {</div>
+                    <div class="code-line">    console.<span class="function">log</span>(<span class="string">'Key pressed: '</span> + event.key);</div>
+                    <div class="code-line">});</div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Event Playground:</h3>
+                    <div class="demo-box">
+                        <div id="eventBox" style="width: 200px; height: 100px; background: #3498db; margin: 1rem 0; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; border-radius: 10px;">
+                            Click Me!
+                        </div>
+                        <input type="text" id="eventInput" placeholder="Type something here...">
+                        <p id="eventOutput">You typed: </p>
+                        <button id="eventButton">Click Event Button</button>
+                    </div>
+
+                    <div class="console-output" id="eventConsole">
+                        Event logs will appear here...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loops Section -->
+            <section id="loops" class="content-section">
+                <h2>Loops & Conditionals</h2>
+                
+                <div class="explanation">
+                    <p>Loops repeat code, conditionals make decisions. They control program flow.</p>
+                </div>
+
+                <div class="code-editor">
+                    <div class="code-line"><span class="comment">// For loop</span></div>
+                    <div class="code-line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; <span class="number">5</span>; i++) {</div>
+                    <div class="code-line">    console.<span class="function">log</span>(<span class="string">"Count: "</span> + i);</div>
+                    <div class="code-line">}</div>
+                    <div class="code-line"></div>
+                    <div class="code-line"><span class="comment">// If statement</span></div>
+                    <div class="code-line"><span class="keyword">if</span> (temperature &gt; <span class="number">30</span>) {</div>
+                    <div class="code-line">    console.<span class="function">log</span>(<span class="string">"It's hot!"</span>);</div>
+                    <div class="code-line">} <span class="keyword">else</span> {</div>
+                    <div class="code-line">    console.<span class="function">log</span>(<span class="string">"It's cool!"</span>);</div>
+                    <div class="code-line">}</div>
+                </div>
+
+                <div class="interactive-area">
+                    <h3>Loop Playground:</h3>
+                    <div class="demo-box">
+                        <input type="number" id="loopCount" placeholder="Loop count" value="5" min="1" max="10">
+                        <input type="number" id="temperature" placeholder="Temperature" value="25">
+                        <button onclick="runLoops()">Run Loops</button>
+                        <button onclick="checkTemperature()">Check Temperature</button>
+                    </div>
+
+                    <div class="result" id="loopResult">
+                        Loop and conditional results will appear here...
+                    </div>
+
+                    <div class="array-visualizer" id="loopVisualizer">
+                        <!-- Loop output will appear here -->
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <!-- Do not delete this script tag, this is what connects your HTML with the Javascript code -->
-    <script type="module" src="/app.js"></script>
-  </body>
+    <script>
+        // ============================================================================
+        // GLOBAL VARIABLES AND STATE MANAGEMENT
+        // ============================================================================
+
+        let currentStudent = {
+            name: "John",
+            age: 20,
+            grade: "A"
+        };
+
+        let fruits = ["apple", "banana", "orange"];
+        let eventLogs = [];
+
+        // ============================================================================
+        // NAVIGATION FUNCTIONS
+        // ============================================================================
+
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section and activate tab
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Update visualizations when switching sections
+            updateArrayVisualization();
+            updateObjectDisplay();
+        }
+
+        // ============================================================================
+        // VARIABLES SECTION FUNCTIONS
+        // ============================================================================
+
+        function createVariables() {
+            const name = document.getElementById('varName').value || "Anonymous";
+            const age = parseInt(document.getElementById('varAge').value) || 0;
+            
+            // Update displays
+            document.getElementById('displayName').textContent = `"${name}"`;
+            document.getElementById('displayAge').textContent = age;
+            document.getElementById('displayStudent').textContent = age < 25;
+            
+            document.getElementById('variableResult').innerHTML = `
+                <strong>Variables created successfully!</strong><br>
+                name = "${name}" (string)<br>
+                age = ${age} (number)<br>
+                isStudent = ${age < 25} (boolean)
+            `;
+        }
+
+        function updateVariables() {
+            const currentName = document.getElementById('displayName').textContent;
+            const currentAge = document.getElementById('displayAge').textContent;
+            
+            document.getElementById('variableResult').innerHTML = `
+                <strong>Variables updated!</strong><br>
+                Previous values: ${currentName}, ${currentAge}<br>
+                Let's change them dynamically...
+            `;
+            
+            // Simulate variable mutation
+            setTimeout(() => {
+                document.getElementById('displayName').textContent = '"Updated Name"';
+                document.getElementById('displayAge').textContent = '30';
+                document.getElementById('displayStudent').textContent = 'false';
+                
+                document.getElementById('variableResult').innerHTML += `<br>New values: "Updated Name", 30, false`;
+            }, 1000);
+        }
+
+        // ============================================================================
+        // FUNCTIONS SECTION FUNCTIONS
+        // ============================================================================
+
+        function greet(name) {
+            return `Hello, ${name}!`;
+        }
+
+        const multiply = (a, b) => a * b;
+
+        function runFunctions() {
+            const name = document.getElementById('funcName').value || "Friend";
+            const num1 = parseInt(document.getElementById('funcNum1').value) || 0;
+            const num2 = parseInt(document.getElementById('funcNum2').value) || 0;
+            
+            const greeting = greet(name);
+            const product = multiply(num1, num2);
+            const power = Math.pow(num1, num2);
+            
+            document.getElementById('functionResult').innerHTML = `
+                <strong>Function Results:</strong><br>
+                greet("${name}") = "${greeting}"<br>
+                multiply(${num1}, ${num2}) = ${product}<br>
+                Math.pow(${num1}, ${num2}) = ${power}
+            `;
+        }
+
+        // ============================================================================
+        // ARRAYS SECTION FUNCTIONS
+        // ============================================================================
+
+        function updateArrayVisualization() {
+            const container = document.getElementById('arrayVisualizer');
+            container.innerHTML = '';
+            
+            fruits.forEach((fruit, index) => {
+                const item = document.createElement('div');
+                item.className = 'array-item';
+                item.textContent = fruit;
+                item.title = `Index: ${index}`;
+                container.appendChild(item);
+            });
+            
+            document.getElementById('arrayResult').textContent = 
+                `Array operations: fruits = [${fruits.map(f => `"${f}"`).join(', ')}]`;
+        }
+
+        function addFruit() {
+            const newFruit = document.getElementById('newFruit').value.trim();
+            if (newFruit) {
+                fruits.push(newFruit);
+                updateArrayVisualization();
+                document.getElementById('newFruit').value = '';
+            }
+        }
+
+        function removeFruit() {
+            if (fruits.length > 0) {
+                const removed = fruits.pop();
+                updateArrayVisualization();
+                document.getElementById('arrayResult').textContent += 
+                    `\nRemoved: "${removed}"`;
+            }
+        }
+
+        function clearFruits() {
+            fruits = [];
+            updateArrayVisualization();
+        }
+
+        // ============================================================================
+        // OBJECTS SECTION FUNCTIONS
+        // ============================================================================
+
+        function updateObjectDisplay() {
+            document.getElementById('objectDisplay').textContent = 
+                `student = { name: "${currentStudent.name}", age: ${currentStudent.age}, grade: "${currentStudent.grade}" }`;
+        }
+
+        function createStudent() {
+            currentStudent.name = document.getElementById('objName').value || "Student";
+            currentStudent.age = parseInt(document.getElementById('objAge').value) || 18;
+            currentStudent.grade = document.getElementById('objGrade').value;
+            
+            updateObjectDisplay();
+            
+            document.getElementById('objectResult').innerHTML = `
+                <strong>Student object created!</strong><br>
+                You can now call methods on this object.
+            `;
+        }
+
+        function callMethod() {
+            const introduction = `Hi, I'm ${currentStudent.name}, I'm ${currentStudent.age} years old and my grade is ${currentStudent.grade}!`;
+            document.getElementById('objectResult').innerHTML = `
+                <strong>Method called: student.introduce()</strong><br>
+                "${introduction}"
+            `;
+        }
+
+        // ============================================================================
+        // DOM SECTION FUNCTIONS
+        // ============================================================================
+
+        function changeText() {
+            const texts = ["Hello World!", "DOM Manipulation!", "JavaScript is fun!", "Text changed!"];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            document.getElementById('demoText').textContent = randomText;
+        }
+
+        function changeColor() {
+            const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('demoText').style.color = randomColor;
+        }
+
+        function addElement() {
+            const newElement = document.createElement('p');
+            newElement.textContent = `New element added at ${new Date().toLocaleTimeString()}`;
+            newElement.style.color = '#27ae60';
+            document.getElementById('domDemo').appendChild(newElement);
+        }
+
+        function animateBox() {
+            const box = document.getElementById('demoBox');
+            const colors = ['#3498db', '#e74c3c', '#2ecc71', '#f39c12'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            box.style.transform = 'scale(1.2) rotate(10deg)';
+            box.style.backgroundColor = randomColor;
+            
+            setTimeout(() => {
+                box.style.transform = 'scale(1) rotate(0deg)';
+            }, 500);
+        }
+
+        function resetDOM() {
+            document.getElementById('domDemo').innerHTML = `
+                <p id="demoText">This text will change!</p>
+                <div id="demoBox" class="animation-box"></div>
+            `;
+        }
+
+        // ============================================================================
+        // EVENTS SECTION FUNCTIONS
+        // ============================================================================
+
+        function logEvent(message) {
+            eventLogs.push(`[${new Date().toLocaleTimeString()}] ${message}`);
+            const consoleOutput = document.getElementById('eventConsole');
+            consoleOutput.innerHTML = eventLogs.join('<br>');
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event box
+            document.getElementById('eventBox').addEventListener('click', function() {
+                this.style.backgroundColor = this.style.backgroundColor === 'red' ? '#3498db' : 'red';
+                this.textContent = this.style.backgroundColor === 'red' ? 'Clicked!' : 'Click Me!';
+                logEvent('Event box clicked! Color changed.');
+            });
+
+            // Event input
+            document.getElementById('eventInput').addEventListener('input', function(e) {
+                document.getElementById('eventOutput').textContent = 'You typed: ' + e.target.value;
+                logEvent(`Key input: "${e.target.value}"`);
+            });
+
+            // Event button
+            document.getElementById('eventButton').addEventListener('click', function() {
+                logEvent('Event button clicked!');
+                this.textContent = 'Clicked!';
+                setTimeout(() => {
+                    this.textContent = 'Click Event Button';
+                }, 1000);
+            });
+
+            // Keyboard events
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) return; // Ignore browser shortcuts
+                logEvent(`Key pressed: ${e.key} (KeyCode: ${e.keyCode})`);
+            });
+        });
+
+        // ============================================================================
+        // LOOPS SECTION FUNCTIONS
+        // ============================================================================
+
+        function runLoops() {
+            const count = parseInt(document.getElementById('loopCount').value) || 5;
+            const visualizer = document.getElementById('loopVisualizer');
+            visualizer.innerHTML = '';
+            
+            let output = `<strong>For loop running ${count} times:</strong><br>`;
+            
+            for (let i = 0; i < count; i++) {
+                output += `Iteration ${i + 1}<br>`;
+                
+                // Create visual elements
+                const item = document.createElement('div');
+                item.className = 'array-item';
+                item.textContent = i + 1;
+                item.style.background = `hsl(${i * 40}, 70%, 60%)`;
+                visualizer.appendChild(item);
+            }
+            
+            document.getElementById('loopResult').innerHTML = output;
+        }
+
+        function checkTemperature() {
+            const temp = parseInt(document.getElementById('temperature').value) || 20;
+            let message;
+            
+            if (temp > 30) {
+                message = `${temp}°C - It's hot! Stay hydrated.`;
+            } else if (temp > 20) {
+                message = `${temp}°C - It's warm! Perfect weather.`;
+            } else if (temp > 10) {
+                message = `${temp}°C - It's cool! Bring a jacket.`;
+            } else {
+                message = `${temp}°C - It's cold! Bundle up.`;
+            }
+            
+            document.getElementById('loopResult').innerHTML = `
+                <strong>Temperature Check:</strong><br>
+                ${message}
+            `;
+        }
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateArrayVisualization();
+            updateObjectDisplay();
+            logEvent('JavaScript Learning App initialized!');
+            
+            console.log('Interactive JavaScript Learning App Loaded!');
+            console.log('Try interacting with the different sections to learn JavaScript!');
+        });
+
+        // Make functions globally available for HTML onclick attributes
+        window.showSection = showSection;
+        window.createVariables = createVariables;
+        window.updateVariables = updateVariables;
+        window.runFunctions = runFunctions;
+        window.addFruit = addFruit;
+        window.removeFruit = removeFruit;
+        window.clearFruits = clearFruits;
+        window.createStudent = createStudent;
+        window.callMethod = callMethod;
+        window.changeText = changeText;
+        window.changeColor = changeColor;
+        window.addElement = addElement;
+        window.animateBox = animateBox;
+        window.resetDOM = resetDOM;
+        window.runLoops = runLoops;
+        window.checkTemperature = checkTemperature;
+    </script>
+</body>
 </html>
