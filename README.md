@@ -1,49 +1,75 @@
-<!-- hide -->
-# Hello World with Vanilla JS
+# JavaScript 101 Learning Workbook
 
-> 🇪🇸 [Spanish version of this readme is available](./README.es.md).
-<!-- endhide -->
-Start coding a JS/HTML/CSS website in 30 seconds by opening this template using 4Geeks' [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/vanillajs-hello) or locally on your computer.
+A beginner-first JavaScript learning project focused on deep explanations, not just examples.
 
-## Before you begin
+## Goal
 
-Install the packages by typing: `npm install`.
+This repository teaches core JavaScript concepts in a didactic, pedagogical format. Every topic explains:
 
-### How do I run my website to see live changes?  
+- What the concept is
+- Symbols and keywords used
+- Why it exists
+- When to use it
+- Exceptions and edge cases
+- Common beginner mistakes
+- Readable code examples
+- Real-life analogies
 
-Type on the command line `$ npm run start` and type localhost on the browser.
+## Topics Covered
 
-### Where do I write my code?  
+1. Data Types
+2. Variables
+3. Operators
+4. Control Flow
+5. Functions
+6. Arrays
+7. Objects
+8. DOM
+9. Events
+10. Fetch API
+11. Errors and Exception Handling
 
-It depends on the language, but you have `./src/app.js`, `./src/style.css` and `./src/index.html` respectively, you can add new `.html` as you please, just make sure to import it on the `app.js`.
+## Project Structure
 
-> Note: remember that the JS workflow starts inside `window.onload`.
+- src/index.html: Learning interface and layout
+- src/lessons.js: Lesson content and rendering logic
+- src/app.js: Extra JavaScript examples (legacy reference)
 
+## Run Locally
 
-## Troubleshooting
+1. Install dependencies:
 
-### I don't see my changes...
+npm install
 
-Everytime you change any file inside the `./src` folder the website's public URL will automatically refresh the changes (it's a process called hot deploy)
-Remember also to refresh cleaning the cache (`command+shift+r` on Mac, `control+shift+r` on PC & Linux)
+2. Start development server:
 
-### How do I include more images in my project?
+npm run start
 
-Add them inside the `./src/assets/img` folder and import them from any of your JS files. E.g: `import "../assets/img/rigo-baby.jpg";`
+3. Open the URL printed by Vite (usually http://localhost:5173).
 
-### How do I include more JS files?
+## Teaching Design Notes
 
-Just add the files into the src folder and import the file/variables into your app.js. E.g: `import myVar from "./file2.js"`
+- The interface is topic-based and progressive.
+- Each lesson is structured so students can answer:
+  - What is this?
+  - Why should I care?
+  - How do I use it correctly?
+  - What can go wrong?
+- Includes a small expression runner for immediate feedback.
 
-### How do I publish the website?
+## Recommended Learning Order
 
-We have prepared the boilerplate to be compatible with [vercel](https://vercel.com/), very easy and in just one step! 
-You can read more about [deploying on vercel here](https://4geeks.com/docs/start/deploy-vercel).
+Follow the listed order from Data Types to Errors.
 
-<!-- hide -->
-### Thank you
+- Data Types and Variables build the vocabulary.
+- Operators and Control Flow build decision logic.
+- Functions build abstraction.
+- Arrays and Objects build data modeling.
+- DOM and Events connect JavaScript to the browser.
+- Fetch API and Errors build real-world robustness.
 
-This template was built as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning) or [CyberSecurity Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/cybersecurity)
+## Notes
 
-You can find other templates and resources like this at the [school's GitHub page](https://github.com/4geeksacademy/).
-<!-- endhide -->
+- This content is in English.
+- The purpose is conceptual clarity over flashy demos.
+- You can expand src/lessons.js with additional lessons using the same schema.
